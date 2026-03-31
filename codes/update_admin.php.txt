@@ -1,0 +1,16 @@
+<?php
+session_start();
+include 'config.php';
+
+// Timeout 30min
+if (isset($_SESSION['admin_login_time']) && (time() - $_SESSION['admin_login_time'] > 1800)) {
+    unset($_SESSION['admin_id']);
+    header('Location: admin_login.php?timeout=1');
+    exit;
+}
+
+// Verifica se admin logado
+if (!isset($_SESSION['admin_id'])) {
+    header('Location: admin_login.php?redirect=admin.php');
+    exit;
+}
